@@ -5,7 +5,7 @@
   integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
 </head>
 <body>
-<script>window.__logado = !!(<%= !!usuario %>);</script>
+<script>window.__logado = !!(<%= locals.usuario ? true : false %>);</script>
 <script src="/js/auth-modal.js"></script>
 <script src="/js/busca.js" defer></script>
 
