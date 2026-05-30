@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaso Minimalista — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <main class="container-detalhes">
+    <section class="galeria">
+            <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <!-- PADRONIZADO: galeria padronizada para exatamente 3 imagens -->
+        <img src="/imagens/g2.png" alt="Vaso Minimalista — frente" class="ativa" />
+        <img src="/imagens/VasoCeramicaMinimalista.png" alt="Vaso Minimalista — detalhe" />
+        <img src="/imagens/g2.png" alt="Vaso Minimalista — lateral" />
+      </nav>
+      <figure class="imagem-principal">
+        <img src="/imagens/g2.png" id="imgPrincipal" alt="Vaso Minimalista" />
+      </figure>
+    </section>
+
+    <section class="info">
+      <h1>Vaso Minimalista</h1>
+      <p class="preco">
+        <s class="preco-antigo">R$ 78,00</s>
+        <strong class="preco-novo">R$ 60,00</strong>
+        <small class="preco-parcelado">à vista</small>
+      </p>
+      <p class="avaliacao" aria-label="Avaliação: ★★★★☆ estrelas, 17 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★☆</span>
+        <span class="qtd-avaliacoes">(17 avaliações)</span>
+      </p>
+      <hr class="separador" />
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir">−</button>
+        <input  class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)"  aria-label="Aumentar">+</button>
+      </fieldset>
+      <button class="btn-add">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>&nbsp; Adicionar ao carrinho
+      </button>
+      <ul class="info-tags" aria-label="Características">
+        <li class="info-tag"><i class="fa-solid fa-star"   aria-hidden="true"></i> Design clean</li>
+        <li class="info-tag"><i class="fa-solid fa-shield" aria-hidden="true"></i> Cerâmica matte</li>
+        <li class="info-tag"><i class="fa-solid fa-sun"    aria-hidden="true"></i> Uso interno</li>
+      </ul>
+      <section class="frete" aria-labelledby="lbl-frete-vaso_minimalista">
+        <h3 id="lbl-frete-vaso_minimalista">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep-vaso_minimalista" class="sr-only">CEP</label>
+          <input type="text" id="cep-vaso_minimalista" placeholder="Digite seu CEP" maxlength="9" />
+          <button type="button" class="btn-calcular" onclick="formataCep(this.previousElementSibling)">Calcular</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <section class="descricao" aria-labelledby="lbl-desc-vaso_minimalista">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-vaso_minimalista">Descrição</h2>
+      <p>Vaso de perfil baixo com acabamento matte fosco em tom neutro, pensado para quem valoriza o minimalismo na decoração. A ausência de ornamentos coloca toda a atenção na planta. Ideal para suculentas, cactos e ervas aromáticas cultivadas em bancadas e estantes. O acabamento fosco resiste a impressões digitais e não reflete luz, mantendo o visual sempre limpo.</p>
+    </article>
+  </section>
+
+  <%- include("../partials/comentarios") %>
+
+  <%- include("../partials/footer") %>
+
+  <script>
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src;
+        principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+    function formataCep(input) {
+      input.value = input.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    }
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>

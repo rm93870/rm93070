@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaso de Cimento Rústico — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+  <main class="container-detalhes">
+    <section class="galeria">
+            <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <!-- PADRONIZADO: galeria padronizada para exatamente 3 imagens -->
+        <img src="/imagens/VasoCimentoRustico.png" alt="Vaso de Cimento Rústico — frente" class="ativa" />
+        <img src="/imagens/VasoCimentoRustico.png" alt="Vaso de Cimento Rústico — detalhe" />
+        <img src="/imagens/VasoCimentoRustico.png" alt="Vaso de Cimento Rústico — lateral" />
+      </nav>
+      <figure class="imagem-principal">
+        <img src="/imagens/VasoCimentoRustico.png" id="imgPrincipal" alt="Vaso de Cimento Rústico" />
+      </figure>
+    </section>
+    <section class="info">
+      <h1>Vaso de Cimento Rústico</h1>
+      <p class="preco">
+        <s class="preco-antigo">R$ 70,00</s>
+        <strong class="preco-novo">R$ 50,00</strong>
+        <small class="preco-parcelado">em até 2x sem juros</small>
+      </p>
+      <p class="avaliacao" aria-label="Avaliação: 4 de 5 estrelas, 10 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★☆</span>
+        <span class="qtd-avaliacoes">(10 avaliações)</span>
+      </p>
+      <hr class="separador">
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir">−</button>
+        <input class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)" aria-label="Aumentar">+</button>
+      </fieldset>
+      <button class="btn-add"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>&nbsp; Adicionar ao carrinho</button>
+      <ul class="info-tags" aria-label="Características">
+        <li class="info-tag"><i class="fa-solid fa-hammer" aria-hidden="true"></i> Artesanal</li><li class="info-tag"><i class="fa-solid fa-sun" aria-hidden="true"></i> Interno e externo</li>
+      </ul>
+      <section class="frete" aria-labelledby="lbl-frete-vaso-cimento-rustico">
+        <h3 id="lbl-frete-vaso-cimento-rustico">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep" class="sr-only">CEP</label>
+          <input type="text" id="cep" placeholder="Digite seu CEP" maxlength="9" />
+          <button type="button" class="btn-calcular">Calcular</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <section class="descricao" aria-labelledby="lbl-desc-vaso-cimento-rustico">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-vaso-cimento-rustico">Descrição</h2>
+      <p>Vaso de cimento rústico produzido artesanalmente, com textura natural única em cada peça. Resistente a intempéries, pode ser usado em ambientes internos e externos. Seu peso garante estabilidade para plantas maiores. A porosidade do cimento favorece a aeração das raízes, contribuindo para a saúde da planta.</p>
+    </article>
+  </section>
+  <%- include("../partials/comentarios") %>
+  <%- include("../partials/footer") %>
+  <script>
+    /* PADRONIZADO: script de galeria adicionado (antes só havia 1 imagem) */
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src; principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+    document.getElementById('cep').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    });
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= q ? `Busca: "${q}" — Floria` : 'Busca — Floria' %></title>
+  <link rel="stylesheet" href="/css/busca.css">
+  <link rel="stylesheet" href="/css/cards-fix.css">
+</head>
+<body>
+
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <main class="busca-page">
+
+    <!-- Cabeçalho da busca -->
+    <header class="busca-header">
+      <div class="busca-header-inner">
+
+        <% if (q) { %>
+          <p class="busca-meta">
+            <% if (produtos.length > 0) { %>
+              <strong><%= produtos.length %></strong>
+              resultado<%= produtos.length !== 1 ? 's' : '' %> para
+            <% } else { %>
+              Nenhum resultado para
+            <% } %>
+            <span class="busca-termo">"<%= q %>"</span>
+          </p>
+        <% } else { %>
+          <p class="busca-meta">Digite algo para buscar produtos</p>
+        <% } %>
+
+        <!-- Formulário inline para nova busca -->
+        <form class="busca-form-inline" action="/busca" method="get" role="search">
+          <input
+            type="search"
+            name="q"
+            value="<%= q %>"
+            placeholder="Buscar plantas, vasos..."
+            autocomplete="off"
+            aria-label="Buscar produtos"
+            autofocus
+          >
+          <button type="submit" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </form>
+
+      </div>
+    </header>
+
+    <!-- Resultados -->
+    <% if (q && produtos.length > 0) { %>
+    <section class="busca-resultados" aria-label="Resultados da busca">
+      <ul class="busca-grid">
+        <% produtos.forEach(function(p) {
+             var preco = p.preco_promo || p.preco;
+             var precoFmt = 'R$ ' + Number(preco).toFixed(2).replace('.', ',');
+             var precoAntigo = p.preco_promo
+               ? 'R$ ' + Number(p.preco).toFixed(2).replace('.', ',')
+               : null;
+             var href = '/' + p.slug;
+        %>
+        <li>
+          <article class="card card-home">
+            <a href="<%= href %>">
+              <figure>
+                <img
+                  src="/imagens/<%= p.imagem || 'image.png' %>"
+                  alt="<%= p.nome %>"
+                  loading="lazy"
+                >
+              </figure>
+              <div class="card-caption">
+                <% if (precoAntigo) { %>
+                  <span class="price-old"><%= precoAntigo %></span>
+                <% } %>
+                <h3><%= p.nome %></h3>
+                <p class="price"><%= precoFmt %></p>
+                <% if (p.categoria_nome) { %>
+                  <span class="busca-card-cat"><%= p.categoria_nome %></span>
+                <% } %>
+              </div>
+            </a>
+            <div class="card-footer">
+              <button class="btn-comprar">Adicionar</button>
+            </div>
+          </article>
+        </li>
+        <% }); %>
+      </ul>
+    </section>
+
+    <% } else if (q) { %>
+
+    <!-- Estado vazio -->
+    <div class="busca-vazio" role="status">
+      <div class="busca-vazio-icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <h2>Nenhum resultado encontrado</h2>
+      <p>Não encontramos produtos para <strong>"<%= q %>"</strong>.</p>
+      <p class="busca-dica">Tente termos como: <em>orquídea, cacto, vaso de cerâmica...</em></p>
+      <div class="busca-sugestoes">
+        <a href="/plantas" class="busca-sugestao-link">Ver Plantas</a>
+        <a href="/vasos"   class="busca-sugestao-link">Ver Vasos</a>
+        <a href="/maisvendidos" class="busca-sugestao-link">Mais Vendidos</a>
+      </div>
+    </div>
+
+    <% } %>
+
+  </main>
+
+  <%- include("../partials/footer") %>
+  <script src="/js/itens.js"></script>
+
+</body>
+</html>

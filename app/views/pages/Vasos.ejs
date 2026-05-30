@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floria — Vasos & Cachepôs</title>
+  <link rel="stylesheet" href="css/Vasos.css">
+  <link rel="stylesheet" href="/css/carousel.css">
+  <link rel="stylesheet" href="/css/cards-fix.css">
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <main>
+    <section class="page-title">
+      <h1>Vasos & Cachepôs</h1>
+      <p>Escolha o vaso perfeito para cada planta</p>
+    </section>
+
+    <!-- ── Em Destaque ── -->
+    <section class="cards-section" aria-labelledby="vasos-destaque">
+      <header class="section-label">
+        <h2 id="vasos-destaque">Em Destaque</h2>
+      </header>
+      <nav class="carousel-wrapper">
+        <button class="carousel-btn" onclick="scrollCarousel(this,-1)" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <ul class="cards-container">
+
+          <li><article class="card card-home">
+            <a href="/DetalhesV">
+              <figure><img src="imagens/VasoAutoirrigavel.png" alt="Vaso Autoirrigável"></figure>
+              <div class="card-caption">
+                <h3>Vaso Autoirrigável</h3>
+                <p class="price">R$ 90,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-ceramica-azul">
+              <figure><img src="imagens/VasoCeramicaEsmaltadoAzul.png" alt="Vaso de Cerâmica Azul"></figure>
+              <div class="card-caption">
+                <h3>Vaso de Cerâmica Azul</h3>
+                <p class="price">R$ 95,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-barro-tradicional">
+              <figure><img src="imagens/VasoBarroTradicional.png" alt="Vaso de Barro Tradicional"></figure>
+              <div class="card-caption">
+                <h3>Vaso de Barro Tradicional</h3>
+                <p class="price">R$ 40,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-autoirrigavel-transparente">
+              <figure><img src="imagens/VasoAutoirrigavelTransparente.png" alt="Autoirrigável Transparente"></figure>
+              <div class="card-caption">
+                <h3>Autoirrigável Transparente</h3>
+                <p class="price">R$ 95,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-barro-artesanal">
+              <figure><img src="imagens/vaso-de-barro.png" alt="Vaso de Barro Artesanal"></figure>
+              <div class="card-caption">
+                <h3>Vaso de Barro Artesanal</h3>
+                <p class="price">R$ 45,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-geometrico">
+              <figure><img src="imagens/g1.png" alt="Vaso Geométrico"></figure>
+              <div class="card-caption">
+                <h3>Vaso Geométrico</h3>
+                <p class="price">R$ 68,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+        </ul>
+        <button class="carousel-btn" onclick="scrollCarousel(this,1)" aria-label="Próximo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ── Cerâmica & Barro ── -->
+    <section class="cards-section" aria-labelledby="vasos-ceramica">
+      <header class="section-label">
+        <h2 id="vasos-ceramica">Cerâmica & Barro</h2>
+      </header>
+      <nav class="carousel-wrapper">
+        <button class="carousel-btn" onclick="scrollCarousel(this,-1)" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <ul class="cards-container">
+
+          <li><article class="card card-home">
+            <a href="/vaso-ceramica-azul">
+              <figure><img src="imagens/VasoCeramicaEsmaltadoAzul.png" alt="Vaso Cerâmica Azul"></figure>
+              <div class="card-caption">
+                <h3>Vaso Cerâmica Azul</h3>
+                <p class="price">R$ 95,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-barro-tradicional">
+              <figure><img src="imagens/VasoBarroTradicional.png" alt="Vaso de Barro Tradicional"></figure>
+              <div class="card-caption">
+                <h3>Vaso de Barro Tradicional</h3>
+                <p class="price">R$ 40,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-barro-artesanal">
+              <figure><img src="imagens/vaso-de-barro.png" alt="Vaso de Barro Artesanal"></figure>
+              <div class="card-caption">
+                <h3>Vaso de Barro Artesanal</h3>
+                <p class="price">R$ 45,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-esmaltado">
+              <figure><img src="imagens/g2.png" alt="Vaso Esmaltado"></figure>
+              <div class="card-caption">
+                <h3>Vaso Esmaltado</h3>
+                <p class="price">R$ 72,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-ceramica-decorado">
+              <figure><img src="imagens/VasoCeramicaDecorado.png" alt="Vaso Cerâmica Decorado"></figure>
+              <div class="card-caption">
+                <h3>Vaso Cerâmica Decorado</h3>
+                <p class="price">R$ 75,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-ceramica-rosa">
+              <figure><img src="imagens/VasoCeramicaRosa.jpg" alt="Vaso Cerâmica Rosa"></figure>
+              <div class="card-caption">
+                <h3>Vaso Cerâmica Rosa</h3>
+                <p class="price">R$ 65,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+        </ul>
+        <button class="carousel-btn" onclick="scrollCarousel(this,1)" aria-label="Próximo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ── Autoirrigáveis & Modernos ── -->
+    <section class="cards-section" aria-labelledby="vasos-modernos">
+      <header class="section-label">
+        <h2 id="vasos-modernos">Autoirrigáveis & Modernos</h2>
+      </header>
+      <nav class="carousel-wrapper">
+        <button class="carousel-btn" onclick="scrollCarousel(this,-1)" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <ul class="cards-container">
+
+          <li><article class="card card-home">
+            <a href="/DetalhesV">
+              <figure><img src="imagens/VasoAutoirrigavel.png" alt="Vaso Autoirrigável"></figure>
+              <div class="card-caption">
+                <h3>Vaso Autoirrigável</h3>
+                <p class="price">R$ 90,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-autoirrigavel-transparente">
+              <figure><img src="imagens/VasoAutoirrigavelTransparente.png" alt="Autoirrigável Transparente"></figure>
+              <div class="card-caption">
+                <h3>Autoirrigável Transparente</h3>
+                <p class="price">R$ 95,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-geometrico">
+              <figure><img src="imagens/g1.png" alt="Vaso Geométrico"></figure>
+              <div class="card-caption">
+                <h3>Vaso Geométrico</h3>
+                <p class="price">R$ 68,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-minimalista">
+              <figure><img src="imagens/g2.png" alt="Vaso Minimalista"></figure>
+              <div class="card-caption">
+                <h3>Vaso Minimalista</h3>
+                <p class="price">R$ 60,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-concreto-geometrico">
+              <figure><img src="imagens/VasoConcretoGeom.png" alt="Vaso Concreto Geométrico"></figure>
+              <div class="card-caption">
+                <h3>Vaso Concreto Geométrico</h3>
+                <p class="price">R$ 68,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/vaso-suspenso-macrame">
+              <figure><img src="imagens/VasoSuspensoMacrame.png" alt="Vaso Suspenso Macramê"></figure>
+              <div class="card-caption">
+                <h3>Vaso Suspenso Macramê</h3>
+                <p class="price">R$ 80,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+        </ul>
+        <button class="carousel-btn" onclick="scrollCarousel(this,1)" aria-label="Próximo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+  <script src="/js/itens.js"></script>
+  <script src="/js/carousel.js"></script>
+</body>
+</html>

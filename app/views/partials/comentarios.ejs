@@ -1,0 +1,49 @@
+<input type="hidden" id="csrf-token" value="<%= csrfToken %>">
+
+<section class="comentarios" id="comentarios" aria-label="Avaliações e comentários">
+
+  <!-- Cabeçalho: título + média de estrelas -->
+  <div class="comentarios-header">
+    <h3>Avaliações</h3>
+    <div class="media-avaliacoes" id="media-avaliacoes" aria-live="polite"></div>
+  </div>
+
+  <!-- Formulário: apenas para usuários logados -->
+  <% if (usuario) { %>
+  <form class="review-form" id="review-form" novalidate aria-label="Deixar avaliação">
+    <h4>Deixe sua avaliação</h4>
+
+    <div class="review-stars" id="star-group"
+         role="group" aria-label="Selecione de 1 a 5 estrelas">
+      <button type="button" data-valor="1" aria-label="1 estrela">★</button>
+      <button type="button" data-valor="2" aria-label="2 estrelas">★</button>
+      <button type="button" data-valor="3" aria-label="3 estrelas">★</button>
+      <button type="button" data-valor="4" aria-label="4 estrelas">★</button>
+      <button type="button" data-valor="5" aria-label="5 estrelas">★</button>
+    </div>
+
+    <textarea id="review-texto" name="comentario" rows="4"
+      placeholder="Compartilhe sua experiência com este produto..."
+      maxlength="1000" aria-label="Seu comentário"></textarea>
+
+    <button type="submit" class="btn-enviar-review" id="btn-enviar-review">
+      Publicar avaliação
+    </button>
+
+    <output id="review-msg" role="alert" aria-live="polite"></output>
+  </form>
+  <% } else { %>
+  <div class="review-login-aviso">
+    <p>
+      <a href="/login">Faça login</a> ou <a href="/cadastro">crie uma conta</a>
+      para deixar sua avaliação.
+    </p>
+  </div>
+  <% } %>
+
+  <!-- Lista de comentários preenchida pelo JS -->
+  <div id="lista-comentarios" class="lista-comentarios" aria-live="polite"></div>
+
+</section>
+
+<script src="/js/comentarios.js"></script>

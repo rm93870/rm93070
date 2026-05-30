@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Floria</title>
+  <link rel="stylesheet" href="/css/login2.css" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css"
+    integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+</head>
+<body>
+
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <main class="page-wrapper">
+    <section class="container">
+
+      <!-- ═══ TELA 1: LOGIN ═══ -->
+      <section class="content first-content">
+
+        <section class="first-column">
+          <h2 class="title title-primary">Olá, amigo!</h2>
+          <p class="description description-primary">Entre com suas informações pessoais</p>
+          <p class="description description-primary">e comece a jornada conosco.</p>
+          <button class="btn btn-primary js-signup" type="button">Criar uma conta</button>
+        </section>
+
+        <section class="second-column">
+          <h2 class="title title-second">Login</h2>
+          <section class="social-media">
+            <ul class="list-social-media">
+              <li class="item-social-media"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+              <li class="item-social-media"><a href="#" aria-label="Google"><i class="fab fa-google-plus-g"></i></a></li>
+              <li class="item-social-media"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+            </ul>
+          </section>
+          <p class="description description-second">Ou use seu e-mail:</p>
+
+          <!-- ADICIONADO: Formulário de login com CSRF e feedback de erro -->
+          <section class="form" id="login-form-wrapper">
+
+            <!-- ADICIONADO: Token CSRF -->
+            <input type="hidden" id="csrf-login" value="<%= csrfToken %>" />
+
+            <fieldset class="campo-grupo" id="grupo-login-email">
+              <label class="label-input" for="login-email">
+                <i class="far fa-envelope icon-modify" aria-hidden="true"></i>
+                <input type="email" id="login-email" name="email" placeholder="E-mail"
+                  autocomplete="email" required aria-required="true"
+                  aria-describedby="login-email-erro" />
+                <span class="campo-status" aria-hidden="true"></span>
+              </label>
+              <span class="campo-erro-msg" id="login-email-erro" role="alert" aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset class="campo-grupo" id="grupo-login-senha">
+              <label class="label-input" for="login-senha">
+                <i class="fas fa-lock icon-modify" aria-hidden="true"></i>
+                <input type="password" id="login-senha" name="senha" placeholder="Senha"
+                  autocomplete="current-password" required aria-required="true"
+                  aria-describedby="login-senha-erro" />
+                <button type="button" class="toggle-senha" aria-label="Mostrar senha" data-alvo="login-senha">
+                  <i class="far fa-eye" aria-hidden="true"></i>
+                </button>
+                <span class="campo-status" aria-hidden="true"></span>
+              </label>
+              <span class="campo-erro-msg" id="login-senha-erro" role="alert" aria-live="polite"></span>
+            </fieldset>
+
+            <a href="#" id="abrir-modal-senha" class="password">Esqueceu a senha?</a>
+
+            <!-- Mensagem de feedback geral (email não encontrado / senha incorreta) -->
+            <output id="login-msg-geral" role="alert" aria-live="polite"
+              style="display:block;min-height:1.2rem;font-size:.88rem;color:#c0392b;margin-bottom:.5rem;"></output>
+
+            <button type="button" id="btn-login" class="btn btn-second">Entrar</button>
+
+          </section>
+        </section>
+
+      </section><!-- /.first-content -->
+
+      <!-- ═══ TELA 2: CADASTRO ═══ -->
+      <section class="content second-content">
+
+        <section class="first-column">
+          <h2 class="title title-primary">Bem-vindo de volta!</h2>
+          <p class="description description-primary">Para continuar conectado conosco,</p>
+          <p class="description description-primary">por favor faça login.</p>
+          <button class="btn btn-primary js-signin" type="button">Já tenho conta</button>
+        </section>
+
+        <section class="second-column">
+          <h2 class="title title-second">Criar uma conta</h2>
+          <section class="social-media">
+            <ul class="list-social-media">
+              <li class="item-social-media"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+              <li class="item-social-media"><a href="#" aria-label="Google"><i class="fab fa-google-plus-g"></i></a></li>
+              <li class="item-social-media"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+            </ul>
+          </section>
+          <p class="description description-second">Ou use seu e-mail:</p>
+
+          <!-- ADICIONADO: Formulário de cadastro com CSRF -->
+          <section class="form" id="cadastro-form-wrapper">
+
+            <!-- ADICIONADO: Token CSRF -->
+            <input type="hidden" id="csrf-cadastro" value="<%= csrfToken %>" />
+
+            <fieldset class="campo-grupo" id="grupo-cad-nome">
+              <label class="label-input" for="cad-nome">
+                <i class="far fa-user icon-modify" aria-hidden="true"></i>
+                <input type="text" id="cad-nome" name="nome" placeholder="Nome completo"
+                  autocomplete="name" required aria-required="true"
+                  aria-describedby="cad-nome-erro" />
+              </label>
+              <span class="campo-erro-msg" id="cad-nome-erro" role="alert" aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset class="campo-grupo" id="grupo-cad-email">
+              <label class="label-input" for="cad-email">
+                <i class="far fa-envelope icon-modify" aria-hidden="true"></i>
+                <input type="email" id="cad-email" name="email" placeholder="E-mail"
+                  autocomplete="email" required aria-required="true"
+                  aria-describedby="cad-email-erro" />
+              </label>
+              <span class="campo-erro-msg" id="cad-email-erro" role="alert" aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset class="campo-grupo" id="grupo-cad-senha">
+              <label class="label-input" for="cad-senha">
+                <i class="fas fa-lock icon-modify" aria-hidden="true"></i>
+                <input type="password" id="cad-senha" name="senha" placeholder="Senha (mín. 8 car. + número)"
+                  autocomplete="new-password" required aria-required="true"
+                  aria-describedby="cad-senha-erro" />
+                <button type="button" class="toggle-senha" aria-label="Mostrar senha" data-alvo="cad-senha">
+                  <i class="far fa-eye" aria-hidden="true"></i>
+                </button>
+              </label>
+              <!-- Barras de força da senha (exibidas ao digitar via JS) -->
+              <section class="forca-senha" id="cad-forca-desc" aria-live="polite">
+                <span class="forca-barra" aria-hidden="true"></span>
+                <span class="forca-barra" aria-hidden="true"></span>
+                <span class="forca-barra" aria-hidden="true"></span>
+                <span class="forca-texto" id="forca-label-texto">Muito fraca</span>
+              </section>
+              <span class="campo-erro-msg" id="cad-senha-erro" role="alert" aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset class="campo-grupo" id="grupo-cad-confirmar">
+              <label class="label-input" for="cad-confirmar">
+                <i class="fas fa-lock icon-modify" aria-hidden="true"></i>
+                <input type="password" id="cad-confirmar" name="confirmar" placeholder="Confirmar senha"
+                  autocomplete="new-password" required aria-required="true"
+                  aria-describedby="cad-confirmar-erro" />
+              </label>
+              <span class="campo-erro-msg" id="cad-confirmar-erro" role="alert" aria-live="polite"></span>
+            </fieldset>
+
+            <!-- ADICIONADO: Feedback geral de cadastro -->
+            <output id="cadastro-msg-geral" role="alert" aria-live="polite"
+              style="display:block;min-height:1.2rem;font-size:.88rem;margin-bottom:.5rem;"></output>
+
+            <button type="button" id="btn-cadastro" class="btn btn-second">Criar conta</button>
+
+          </section>
+        </section>
+
+      </section><!-- /.second-content -->
+
+    </section><!-- /.container -->
+  </main>
+
+  <!-- Modal: recuperação de senha -->
+  <dialog id="modal-senha" aria-modal="true" aria-labelledby="modal-titulo">
+    <h2 id="modal-titulo" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#1a3d2b;margin-bottom:.5rem;">
+      Recuperar senha
+    </h2>
+    <p style="font-size:.88rem;color:#666;margin-bottom:1.2rem;line-height:1.6;">
+      Digite o e-mail da sua conta. Se ele estiver cadastrado,<br>você receberá as instruções de recuperação.
+    </p>
+
+    <label for="rec-email" style="display:block;font-size:.85rem;font-weight:500;margin-bottom:.4rem;">E-mail</label>
+    <input type="email" id="rec-email" name="rec-email" placeholder="seu@email.com"
+      autocomplete="email"
+      style="width:100%;padding:.65rem .9rem;border:1.5px solid #e0ddd8;border-radius:10px;font-size:.92rem;outline:none;font-family:'DM Sans',sans-serif;box-sizing:border-box;margin-bottom:.4rem;" />
+    <output id="rec-msg" role="alert" aria-live="polite"
+      style="display:block;font-size:.82rem;min-height:1.2rem;margin-bottom:.8rem;"></output>
+
+    <section class="modal-acoes">
+      <button type="button" id="fechar-modal" class="btn-modal-cancelar">Cancelar</button>
+      <button type="button" id="btn-rec-senha" class="btn btn-second"
+        style="padding:10px 26px;font-size:11.5px;">
+        Enviar
+      </button>
+    </section>
+  </dialog>
+
+  <script src="/js/login2.js"></script>
+</body>
+</html>

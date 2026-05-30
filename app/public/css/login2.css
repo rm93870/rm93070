@@ -1,0 +1,590 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --verde-escuro: #1a3d2b;
+  --verde-medio:  #205E47;
+  --dourado:      #b8945f;
+  --nav-h:        68px;
+}
+
+/* ═══════════════════════════════════════════
+   BARRA DE NAVEGAÇÃO
+═══════════════════════════════════════════ */
+.top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9999;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: var(--verde-escuro);
+  border-bottom: 1px solid rgba(184,148,95,0.2);
+  padding: 0 40px;
+  gap: 0;
+}
+
+.top-bar .logo {
+  height: 42px;
+  flex-shrink: 0;
+  margin-right: 48px;
+}
+
+.top-bar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+  flex: 1;
+}
+.top-bar .nav-links a {
+  color: rgba(255,255,255,0.78);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.top-bar .nav-links a:hover { color: #fff; }
+
+.top-bar .busca-wrap {
+  position: relative;
+  margin-right: 28px;
+}
+.top-bar .busca {
+  width: 240px;
+  padding: 9px 38px 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.09);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: background 0.2s, border-color 0.2s, width 0.3s;
+}
+.top-bar .busca::placeholder { color: rgba(255,255,255,0.4); }
+.top-bar .busca:focus {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(184,148,95,0.55);
+  width: 280px;
+}
+.top-bar .busca-icon {
+  position: absolute;
+  right: 13px; top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.45);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.top-bar .icones {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+.top-bar .icones a {
+  color: rgba(255,255,255,0.78);
+  font-size: 18px;
+  transition: color 0.2s, transform 0.2s;
+  display: flex; align-items: center;
+}
+.top-bar .icones a:hover { color: #fff; transform: scale(1.1); }
+
+/* ═══════════════════════════════════════════
+   BODY + FUNDO
+═══════════════════════════════════════════ */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0f2519;
+  min-height: 100vh;
+  margin: 0; padding: 0;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(32,94,71,0.65) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(26,61,43,0.8) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, #1a3d2b 0%, #0f2519 100%);
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.page-wrapper {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  padding-top: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 48px;
+}
+
+/* ═══════════════════════════════════════════
+   CONTAINER + ANIMAÇÃO SLIDE
+
+   Técnica: os dois .content ficam empilhados.
+   O .first-content começa visível (verde esq | branco dir).
+   O .second-content começa escondido à direita.
+
+   Ao trocar:
+   - first-content  → sai pela ESQUERDA  (translateX -100%)
+   - second-content → entra pela DIREITA (translateX 100% → 0)
+
+   No second-content a ordem das colunas é INVERTIDA no HTML:
+   [branco | verde] — assim o verde aparece à DIREITA.
+═══════════════════════════════════════════ */
+.container {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 920px;
+  height: 560px;
+}
+
+.content {
+  position: absolute; inset: 0;
+  display: flex;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 32px 100px rgba(0,0,0,0.45), 0 0 0 1px rgba(184,148,95,0.12);
+  transition: transform 0.72s cubic-bezier(0.77,0,0.175,1), opacity 0.55s ease;
+  will-change: transform, opacity;
+  background: #fff;
+}
+
+/* Estado padrão */
+.first-content {
+  transform: translateX(0); opacity: 1; z-index: 2;
+  pointer-events: auto;
+}
+.second-content {
+  transform: translateX(100%); opacity: 0; z-index: 1;
+  pointer-events: none;
+}
+
+/* Ao clicar "Criar conta" */
+body.sign-up-js .first-content {
+  transform: translateX(-100%); opacity: 0; z-index: 1;
+  pointer-events: none;
+}
+body.sign-up-js .second-content {
+  transform: translateX(0); opacity: 1; z-index: 2;
+  pointer-events: auto;
+}
+
+/* Ao clicar "Já tenho conta" */
+body.sign-in-js .first-content {
+  transform: translateX(0); opacity: 1; z-index: 2;
+  pointer-events: auto;
+}
+body.sign-in-js .second-content {
+  transform: translateX(100%); opacity: 0; z-index: 1;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   COLUNAS INTERNAS
+═══════════════════════════════════════════ */
+.first-column,
+.second-column {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 52px 44px;
+  text-align: center;
+  gap: 18px;
+}
+
+/* Painel VERDE */
+.first-column {
+  background: linear-gradient(145deg, #205E47 0%, #1a3d2b 100%);
+  color: #fff; position: relative; overflow: hidden;
+}
+.first-column::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(184,148,95,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+}
+.first-column > * { position: relative; }
+
+/* Painel BRANCO */
+.second-column { background: #fff; }
+
+/* ═══════════════════════════════════════════
+   TIPOGRAFIA
+═══════════════════════════════════════════ */
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  font-weight: 400; letter-spacing: 0.02em; line-height: 1.2;
+}
+.title-primary { color: #fff; }
+.title-second  { color: #1a3d2b; }
+
+.description {
+  font-size: 14px; font-weight: 300;
+  line-height: 1.75; max-width: 240px;
+}
+.description-primary { color: rgba(255,255,255,0.65); }
+.description-second  { color: #7a8a82; }
+
+/* ═══════════════════════════════════════════
+   BOTÕES
+═══════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 12px 38px; cursor: pointer;
+  transition: all 0.25s ease; border: none;
+  position: relative; overflow: hidden;
+}
+.btn-primary {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.9);
+}
+.btn-second {
+  background: #205E47; color: #fff;
+  box-shadow: 0 4px 16px rgba(32,94,71,0.3);
+}
+.btn-second:hover {
+  background: #1a3d2b; transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(32,94,71,0.35);
+}
+
+/* ═══════════════════════════════════════════
+   SOCIAL MEDIA
+═══════════════════════════════════════════ */
+.social-media { width: 100%; }
+.list-social-media {
+  display: flex; justify-content: center;
+  gap: 10px; list-style: none; padding: 0;
+}
+.item-social-media {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid #e2e0d8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #666;
+  transition: all 0.22s ease; cursor: pointer; background: #fafaf8;
+}
+.item-social-media a {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; border-radius: 50%;
+  color: inherit;
+}
+.item-social-media:hover {
+  border-color: #205E47; color: #205E47;
+  background: rgba(32,94,71,0.06); transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════
+   FORMULÁRIO
+═══════════════════════════════════════════ */
+.form {
+  display: flex; flex-direction: column;
+  gap: 12px; width: 100%; max-width: 290px;
+}
+.label-input {
+  display: flex; align-items: center;
+  background: #f5f4f0; border: 1.5px solid #e4e1d8;
+  border-radius: 11px; padding: 0 14px; gap: 10px;
+  transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
+}
+.label-input:focus-within {
+  border-color: #205E47; background: #fff;
+  box-shadow: 0 0 0 4px rgba(32,94,71,0.08);
+}
+.icon-modify { color: #c0bdb5; font-size: 14px; flex-shrink: 0; }
+.label-input input {
+  flex: 1; border: none; background: transparent;
+  padding: 13px 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; color: #1a1a1a; outline: none;
+}
+.label-input input::placeholder { color: #c8c5bc; font-size: 13.5px; }
+
+.password {
+  font-size: 12px; color: #205E47;
+  text-align: right; align-self: flex-end;
+  cursor: pointer; transition: opacity 0.2s;
+}
+.password:hover { opacity: 0.7; text-decoration: underline; }
+
+.mensagem {
+  text-align: center; font-size: 13px;
+  min-height: 18px; border-radius: 8px; padding: 6px 10px;
+}
+.mensagem.erro    { color: #b94040; background: rgba(185,64,64,0.07); }
+.mensagem.sucesso { color: #205E47; background: rgba(32,94,71,0.07); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVO
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .top-bar .nav-links { display: none; }
+  .top-bar .busca { width: 160px; }
+  .top-bar { padding: 0 20px; }
+}
+@media (max-width: 640px) {
+  .container { height: auto; }
+  .content {
+    position: relative; flex-direction: column;
+    transform: none !important; opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .second-content { display: none; }
+  body.sign-up-js .first-content  { display: none; }
+  body.sign-up-js .second-content { display: flex; }
+  .first-column { display: none; }
+  .second-column { padding: 44px 24px 52px; }
+  .form { max-width: 100%; }
+  .top-bar .busca { display: none; }
+}
+
+/* ═══════════════════════════════════════════
+   ADIÇÕES — VALIDAÇÃO EM TEMPO REAL
+   Cada .campo-grupo envolve um .label-input
+   e a mensagem de erro inline
+═══════════════════════════════════════════ */
+
+/* Remove borda padrão do fieldset */
+.campo-grupo {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Borda vermelha quando o campo tem erro */
+.campo-grupo.estado-erro .label-input {
+  border-color: #b94040;
+  background: #fff;
+}
+.campo-grupo.estado-erro .label-input:focus-within {
+  box-shadow: 0 0 0 4px rgba(185,64,64,0.1);
+}
+.campo-grupo.estado-erro .icon-modify {
+  color: #b94040;
+}
+
+/* Borda verde quando o campo está válido */
+.campo-grupo.estado-ok .label-input {
+  border-color: #2d7a58;
+}
+.campo-grupo.estado-ok .icon-modify {
+  color: #2d7a58;
+}
+
+/* Mensagem de erro inline por campo */
+.campo-erro-msg {
+  font-size: 11.5px;
+  color: #b94040;
+  padding-left: 14px;
+  min-height: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.22s ease, opacity 0.22s ease;
+  opacity: 0;
+}
+.campo-grupo.estado-erro .campo-erro-msg {
+  max-height: 40px;
+  opacity: 1;
+}
+
+/* Ícone de status (✓ / ✕) dentro do campo */
+.campo-status {
+  font-size: 12px;
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+}
+.campo-grupo.estado-ok   .campo-status { color: #2d7a58; }
+.campo-grupo.estado-erro .campo-status { color: #b94040; }
+
+/* ═══════════════════════════════════════════
+   ADIÇÕES — TOGGLE DE VISIBILIDADE DA SENHA
+═══════════════════════════════════════════ */
+.toggle-senha {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #c0bdb5;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color 0.2s;
+  font-size: 13px;
+}
+.toggle-senha:hover { color: #205E47; }
+
+/* ═══════════════════════════════════════════
+   ADIÇÕES — INDICADOR DE FORÇA DA SENHA
+═══════════════════════════════════════════ */
+.forca-senha {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding-left: 2px;
+  padding-top: 2px;
+}
+.campo-grupo.estado-digitando .forca-senha {
+  display: flex;
+}
+.forca-barra {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: #e0ddd8;
+  transition: background 0.3s ease;
+}
+/* Nível 0 — muito fraca (1 barra vermelha) */
+.forca-nivel-0 .forca-barra:nth-child(1) { background: #b94040; }
+/* Nível 1 — fraca (2 barras laranja) */
+.forca-nivel-1 .forca-barra:nth-child(-n+2) { background: #9e6e1a; }
+/* Nível 2 — moderada (3 barras douradas) */
+.forca-nivel-2 .forca-barra:nth-child(-n+3) { background: #b8945f; }
+/* Nível 3 — forte (3 barras verdes) */
+.forca-nivel-3 .forca-barra { background: #205E47; }
+
+.forca-texto {
+  font-size: 10.5px;
+  color: #8a8a7a;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   ADIÇÕES — LOADING NOS BOTÕES
+═══════════════════════════════════════════ */
+.btn[aria-busy="true"] {
+  opacity: 0.75;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn-spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: florlo-spin 0.65s linear infinite;
+}
+.btn[aria-busy="true"] .btn-spinner { display: inline-block; }
+.btn[aria-busy="true"] .btn-texto   { opacity: 0; }
+
+@keyframes florlo-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ═══════════════════════════════════════════
+   ADIÇÕES — TOAST GLOBAL
+═══════════════════════════════════════════ */
+#florlo-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  background: #1a3d2b;
+  color: #fff;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+  border-left: 3px solid #b8945f;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  max-width: 320px;
+}
+#florlo-toast.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   ADIÇÕES — MODAL RECUPERAR SENHA
+═══════════════════════════════════════════ */
+dialog#modal-senha {
+  border: none;
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  max-width: 400px;
+  width: calc(100% - 48px);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  background: #fff;
+  color: #1a1a1a;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+dialog#modal-senha::backdrop {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-acoes {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.btn-modal-cancelar {
+  background: none;
+  border: 1px solid #e0ddd8;
+  border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  cursor: pointer;
+  color: #7a8a82;
+  transition: background 0.22s, border-color 0.22s;
+}
+.btn-modal-cancelar:hover {
+  background: #f5f4f0;
+  border-color: #ccc;
+}
+
+/* ═══════════════════════════════════════════
+   ACESSIBILIDADE
+═══════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid #205E47;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

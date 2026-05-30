@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Pagamento — Floria</title>
+  <link rel="stylesheet" href="/css/pagamento.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <input type="hidden" id="csrf-token" value="<%= csrfToken %>">
+  <style>
+    .resumo-checkout {
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      background: #f7f4ef;
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      border: 1px solid rgba(184,148,95,0.18);
+    }
+    .resumo-checkout h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: #1a3d2b;
+      margin-bottom: 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid rgba(184,148,95,0.2);
+    }
+    .resumo-item-linha {
+      display: flex;
+      justify-content: space-between;
+      font-size: .92rem;
+      padding: .3rem 0;
+      color: #444;
+    }
+    .resumo-total-linha {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: .8rem;
+      padding-top: .8rem;
+      border-top: 1px solid rgba(184,148,95,0.2);
+      color: #1a3d2b;
+    }
+    .metodo.selecionado { outline: 3px solid #1a3d2b; border-radius: 10px; }
+    #msg-pedido {
+      text-align: center;
+      min-height: 1.4rem;
+      font-size: .95rem;
+      margin: .8rem auto;
+      max-width: 520px;
+      display: block;
+    }
+    .btn-confirmar {
+      display: block;
+      margin: 0 auto;
+      background: #1a3d2b;
+      color: #fff;
+      border: none;
+      padding: .75rem 2.2rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-confirmar:hover { background: #205E47; }
+    .btn-confirmar:disabled { background: #aaa; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <main class="pagamento-container">
+    <h2>Escolha a forma de pagamento</h2>
+
+    <!-- Resumo do carrinho -->
+    <section class="resumo-checkout" id="resumo-checkout" aria-label="Resumo do pedido">
+      <h3>Resumo do pedido</h3>
+      <section id="resumo-itens"></section>
+      <p class="resumo-total-linha">
+        <span>Total</span>
+        <strong id="resumo-total">R$ 0,00</strong>
+      </p>
+    </section>
+
+    <!-- Métodos de pagamento -->
+    <section class="metodos" id="metodos" role="group" aria-label="Métodos de pagamento">
+      <section class="metodo" data-forma="credito" tabindex="0" role="button" aria-pressed="false">
+        <img src="/imagens/cartao.png" alt="Crédito">
+        <span>Crédito</span>
+      </section>
+      <section class="metodo" data-forma="debito" tabindex="0" role="button" aria-pressed="false">
+        <img src="/imagens/debito.png" alt="Débito">
+        <span>Débito</span>
+      </section>
+      <section class="metodo" data-forma="pix" tabindex="0" role="button" aria-pressed="false">
+        <img src="/imagens/pix.png" alt="Pix">
+        <span>Pix</span>
+      </section>
+      <section class="metodo" data-forma="paypal" tabindex="0" role="button" aria-pressed="false">
+        <img src="/imagens/PayPal.png" alt="PayPal">
+        <span>PayPal</span>
+      </section>
+      <section class="metodo" data-forma="boleto" tabindex="0" role="button" aria-pressed="false">
+        <img src="/imagens/boleto.png" alt="Boleto">
+        <span>Boleto</span>
+      </section>
+      <section class="metodo" data-forma="outro" tabindex="0" role="button" aria-pressed="false">
+        <img src="/imagens/outro.png" alt="Outro">
+        <span>Outro</span>
+      </section>
+    </section>
+
+    <output id="msg-pedido" role="alert" aria-live="polite"></output>
+    <button class="btn-confirmar" id="btn-confirmar" type="button">Confirmar pagamento</button>
+  </main>
+
+  <%- include("../partials/footer") %>
+
+  <script>
+  (function() {
+    const csrf = document.getElementById('csrf-token')?.value || '';
+
+    /* ── Carrega resumo do carrinho ───────────────────────── */
+    function precoNum(v) {
+      return parseFloat(String(v).replace('R$','').replace(/\./g,'').replace(',','.').trim()) || 0;
+    }
+    function fmt(v) {
+      return 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+    }
+
+    let carrinho = [];
+    try {
+      carrinho = JSON.parse(sessionStorage.getItem('carrinho_checkout'))
+              || JSON.parse(localStorage.getItem('carrinho'))
+              || [];
+    } catch {}
+
+    const resumoItens = document.getElementById('resumo-itens');
+    const resumoTotal = document.getElementById('resumo-total');
+    let total = 0;
+
+    if (carrinho.length === 0) {
+      resumoItens.innerHTML = '<p style="color:#888;font-size:.9rem;">Nenhum item no carrinho.</p>';
+    } else {
+      carrinho.forEach(item => {
+        const preco = precoNum(item.preco);
+        total += preco * item.quantidade;
+        const linha = document.createElement('p');
+        linha.className = 'resumo-item-linha';
+        linha.innerHTML = `<span>${item.nome} × ${item.quantidade}</span><span>${fmt(preco * item.quantidade)}</span>`;
+        resumoItens.appendChild(linha);
+      });
+    }
+    resumoTotal.textContent = fmt(total);
+
+    /* ── Selecionar método ───────────────────────────────── */
+    let formaSelecionada = null;
+    document.querySelectorAll('.metodo').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.metodo').forEach(m => {
+          m.classList.remove('selecionado');
+          m.setAttribute('aria-pressed', 'false');
+        });
+        el.classList.add('selecionado');
+        el.setAttribute('aria-pressed', 'true');
+        formaSelecionada = el.dataset.forma;
+      });
+    });
+
+    /* ── Confirmar pagamento ─────────────────────────────── */
+    document.getElementById('btn-confirmar').addEventListener('click', async () => {
+      const msg = document.getElementById('msg-pedido');
+      msg.style.color = '#c0392b';
+
+      if (carrinho.length === 0) {
+        msg.textContent = 'Seu carrinho está vazio.';
+        return;
+      }
+      if (!formaSelecionada) {
+        msg.textContent = 'Selecione uma forma de pagamento.';
+        return;
+      }
+
+      const btn = document.getElementById('btn-confirmar');
+      btn.disabled = true;
+      btn.textContent = 'Processando…';
+      msg.textContent = '';
+
+      try {
+        const resp = await fetch('/api/pedidos/finalizar', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': csrf,
+          },
+          body: JSON.stringify({
+            itens: carrinho.map(item => ({
+              nome:       item.nome,
+              preco:      precoNum(item.preco),
+              quantidade: item.quantidade,
+              imagem:     item.imagem || '',
+            })),
+            total:       total,
+            forma_pagto: formaSelecionada,
+          }),
+        });
+        const data = await resp.json();
+
+        if (data.ok) {
+          /* Limpa carrinho */
+          localStorage.removeItem('carrinho');
+          sessionStorage.removeItem('carrinho_checkout');
+          msg.style.color = '#2e7d32';
+          msg.textContent = 'Pedido realizado com sucesso! Redirecionando…';
+          setTimeout(() => { window.location.href = '/perfil'; }, 1500);
+        } else if (resp.status === 401) {
+          msg.textContent = 'Você precisa estar logado para finalizar a compra.';
+          setTimeout(() => { window.location.href = '/login'; }, 1800);
+          btn.disabled = false;
+          btn.textContent = 'Confirmar pagamento';
+        } else {
+          msg.textContent = data.message || 'Erro ao finalizar pedido.';
+          btn.disabled = false;
+          btn.textContent = 'Confirmar pagamento';
+        }
+      } catch {
+        msg.textContent = 'Erro de conexão. Tente novamente.';
+        btn.disabled = false;
+        btn.textContent = 'Confirmar pagamento';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

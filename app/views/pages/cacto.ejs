@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cacto — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+  <main class="container-detalhes">
+    <section class="galeria">
+            <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <!-- PADRONIZADO: galeria padronizada para exatamente 3 imagens -->
+        <img src="/imagens/cacto.webp" alt="Cacto — vista frontal" class="ativa" />
+        <img src="/imagens/cacto.webp" alt="Cacto — detalhe dos espinhos" />
+        <img src="/imagens/cacto.webp" alt="Cacto — lateral" />
+      </nav>
+      <figure class="imagem-principal">
+        <img src="/imagens/cacto.webp" id="imgPrincipal" alt="Cacto" />
+      </figure>
+    </section>
+    <section class="info">
+      <h1>Cacto</h1>
+      <p class="preco">
+        <s class="preco-antigo">R$ 110,00</s>
+        <strong class="preco-novo">R$ 89,99</strong>
+        <small class="preco-parcelado">em até 2x sem juros</small>
+      </p>
+      <p class="avaliacao" aria-label="Avaliação: 4 de 5 estrelas, 22 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★☆</span>
+        <span class="qtd-avaliacoes">(22 avaliações)</span>
+      </p>
+      <hr class="separador">
+      <fieldset class="cores">
+        <legend>Variedade:</legend>
+        <button class="cor selecionada" style="background:#4a7c5f;" title="Verde" aria-label="Verde"></button>
+        <button class="cor"             style="background:#6b4226;" title="Marrom" aria-label="Marrom"></button>
+      </fieldset>
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir">−</button>
+        <input class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)" aria-label="Aumentar">+</button>
+      </fieldset>
+      <button class="btn-add"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>&nbsp; Adicionar ao carrinho</button>
+      <ul class="info-tags" aria-label="Características">
+        <li class="info-tag"><i class="fa-solid fa-sun"     aria-hidden="true"></i> Sol pleno</li>
+        <li class="info-tag"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Rega rara</li>
+        <li class="info-tag"><i class="fa-solid fa-leaf"    aria-hidden="true"></i> Baixa manutenção</li>
+      </ul>
+      <section class="frete" aria-labelledby="lbl-frete-cac">
+        <h3 id="lbl-frete-cac">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep" class="sr-only">CEP</label>
+          <input type="text" id="cep" placeholder="Digite seu CEP" maxlength="9" />
+          <button type="button" class="btn-calcular">Calcular</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <section class="descricao" aria-labelledby="lbl-desc-cac">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-cac">Descrição</h2>
+      <p>Plantas originárias principalmente das Américas, adaptadas a ambientes áridos. Suas folhas são reduzidas a espinhos, e os caules armazenam água. Têm crescimento lento e exigem pouca manutenção, sendo ideais para interiores bem iluminados. Algumas espécies produzem flores belas e coloridas, especialmente em primavera e verão.</p>
+    </article>
+  </section>
+  <%- include("../partials/comentarios") %>
+  <%- include("../partials/footer") %>
+  <script>
+    /* PADRONIZADO: script de galeria adicionado (antes só havia 1 imagem) */
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src; principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+    document.getElementById('cep').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    });
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>

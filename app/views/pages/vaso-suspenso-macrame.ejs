@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaso Suspenso Macramê — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+  <main class="container-detalhes">
+    <section class="galeria">
+            <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <!-- PADRONIZADO: galeria padronizada para exatamente 3 imagens -->
+        <img src="/imagens/VasoSuspensoMacrame.png" alt="Vaso Suspenso Macramê — frente" class="ativa" />
+        <img src="/imagens/VasoSuspensoMacrame.png" alt="Vaso Suspenso Macramê — detalhe" />
+        <img src="/imagens/VasoSuspensoMacrame.png" alt="Vaso Suspenso Macramê — lateral" />
+      </nav>
+      <figure class="imagem-principal">
+        <img src="/imagens/VasoSuspensoMacrame.png" id="imgPrincipal" alt="Vaso Suspenso Macramê" />
+      </figure>
+    </section>
+    <section class="info">
+      <h1>Vaso Suspenso Macramê</h1>
+      <p class="preco">
+        <s class="preco-antigo">R$ 100,00</s>
+        <strong class="preco-novo">R$ 80,00</strong>
+        <small class="preco-parcelado">em até 2x sem juros</small>
+      </p>
+      <p class="avaliacao" aria-label="Avaliação: 4 de 5 estrelas, 10 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★☆</span>
+        <span class="qtd-avaliacoes">(10 avaliações)</span>
+      </p>
+      <hr class="separador">
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir">−</button>
+        <input class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)" aria-label="Aumentar">+</button>
+      </fieldset>
+      <button class="btn-add"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>&nbsp; Adicionar ao carrinho</button>
+      <ul class="info-tags" aria-label="Características">
+        <li class="info-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Artesanal</li><li class="info-tag"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Plantas pendentes</li>
+      </ul>
+      <section class="frete" aria-labelledby="lbl-frete-vaso-suspenso-macrame">
+        <h3 id="lbl-frete-vaso-suspenso-macrame">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep" class="sr-only">CEP</label>
+          <input type="text" id="cep" placeholder="Digite seu CEP" maxlength="9" />
+          <button type="button" class="btn-calcular">Calcular</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <section class="descricao" aria-labelledby="lbl-desc-vaso-suspenso-macrame">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-vaso-suspenso-macrame">Descrição</h2>
+      <p>Suporte de macramê artesanal feito à mão com cordas de algodão cru, acompanha vaso de cerâmica de 14cm. Perfeito para samambaias, pothos e plantas pendentes. Cria charme e amplitude visual em qualquer cômodo. Resistente e fácil de instalar em teto ou parede.</p>
+    </article>
+  </section>
+  <%- include("../partials/comentarios") %>
+  <%- include("../partials/footer") %>
+  <script>
+    /* PADRONIZADO: script de galeria adicionado (antes só havia 1 imagem) */
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src; principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+    document.getElementById('cep').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    });
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floria — Plantas</title>
+  <link rel="stylesheet" href="css/Vasos.css">
+  <link rel="stylesheet" href="/css/carousel.css">
+  <link rel="stylesheet" href="/css/cards-fix.css">
+</head>
+<body>
+
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <main>
+    <section class="page-title">
+      <h1>Plantas</h1>
+      <p>Encontre a planta perfeita para o seu espaço</p>
+    </section>
+
+    <!-- ── Plantas de Interior ── -->
+    <section class="cards-section" aria-labelledby="plantas-interior">
+      <header class="section-label">
+        <h2 id="plantas-interior">Plantas de Interior</h2>
+      </header>
+      <nav class="carousel-wrapper">
+        <button class="carousel-btn" onclick="scrollCarousel(this,-1)" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <ul class="cards-container">
+
+          <li><article class="card card-home">
+            <a href="/detalhes">
+              <figure><img src="imagens/muda.png" alt="Muda de Comigo Ninguém Pode"></figure>
+              <div class="card-caption">
+                <h3>Muda de Comigo Ninguém Pode</h3>
+                <p class="price">R$ 211,25</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/singonio">
+              <figure><img src="imagens/singonio.png" alt="Singônio (Syngonium)"></figure>
+              <div class="card-caption">
+                <h3>Singônio (Syngonium)</h3>
+                <p class="price">R$ 45,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/zamioculca">
+              <figure><img src="imagens/zamioculca.png" alt="Zamioculca (ZZ Plant)"></figure>
+              <div class="card-caption">
+                <h3>Zamioculca (ZZ Plant)</h3>
+                <p class="price">R$ 60,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/costeladeadao">
+              <figure><img src="imagens/monstera-deliciosa.png" alt="Monstera deliciosa"></figure>
+              <div class="card-caption">
+                <h3>Monstera deliciosa</h3>
+                <p class="price">R$ 120,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/espadadesaojorge">
+              <figure><img src="imagens/sansevieria.png" alt="Espada-de-São-Jorge"></figure>
+              <div class="card-caption">
+                <h3>Espada-de-São-Jorge</h3>
+                <p class="price">R$ 35,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/philodendron">
+              <figure><img src="imagens/Philodendron.png" alt="Jiboia (Philodendron)"></figure>
+              <div class="card-caption">
+                <h3>Jiboia (Philodendron)</h3>
+                <p class="price">R$ 55,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+        </ul>
+        <button class="carousel-btn" onclick="scrollCarousel(this,1)" aria-label="Próximo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ── Aromáticas & Pequenas ── -->
+    <section class="cards-section" aria-labelledby="plantas-aromaticas">
+      <header class="section-label">
+        <h2 id="plantas-aromaticas">Aromáticas & Pequenas</h2>
+      </header>
+      <nav class="carousel-wrapper">
+        <button class="carousel-btn" onclick="scrollCarousel(this,-1)" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <ul class="cards-container">
+
+          <li><article class="card card-home">
+            <a href="/orquidea">
+              <figure><img src="imagens/OrquideaPhalaenopsis.png" alt="Orquídea Phalaenopsis"></figure>
+              <div class="card-caption">
+                <h3>Orquídea Phalaenopsis</h3>
+                <p class="price">R$ 95,00</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/samambaia">
+              <figure><img src="imagens/samambaia.webp" alt="Samambaia"></figure>
+              <div class="card-caption">
+                <h3>Samambaia</h3>
+                <p class="price">R$ 111,25</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/alecrim">
+              <figure><img src="imagens/alecrim.jpg" alt="Alecrim"></figure>
+              <div class="card-caption">
+                <h3>Alecrim</h3>
+                <p class="price">R$ 70,25</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/babosa">
+              <figure><img src="imagens/baboda.jpg" alt="Babosa"></figure>
+              <div class="card-caption">
+                <h3>Babosa</h3>
+                <p class="price">R$ 116,25</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/cacto">
+              <figure><img src="imagens/cacto.webp" alt="Cacto"></figure>
+              <div class="card-caption">
+                <h3>Cacto</h3>
+                <p class="price">R$ 61,25</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+          <li><article class="card card-home">
+            <a href="/costeladeadao">
+              <figure><img src="imagens/costeladeadao.webp" alt="Costela de Adão"></figure>
+              <div class="card-caption">
+                <h3>Costela de Adão</h3>
+                <p class="price">R$ 80,25</p>
+              </div>
+            </a>
+            <div class="card-footer"><button class="btn-comprar">Adicionar</button></div>
+          </article></li>
+
+        </ul>
+        <button class="carousel-btn" onclick="scrollCarousel(this,1)" aria-label="Próximo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+      </nav>
+    </section>
+
+  </main>
+
+  <%- include("../partials/footer") %>
+  <script src="/js/itens.js"></script>
+  <script src="/js/carousel.js"></script>
+</body>
+</html>

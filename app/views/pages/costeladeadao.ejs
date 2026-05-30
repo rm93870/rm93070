@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Costela de Adão — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Navegação estrutural">
+    <a href="/">Início</a>
+    <span class="sep">›</span>
+    <a href="/plantas">Plantas</a>
+    <span class="sep">›</span>
+    <span class="atual">Costela de Adão</span>
+  </nav>
+
+  <main class="container-detalhes">
+
+    <!-- ── GALERIA ── -->
+    <section class="galeria">
+      <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <img src="/imagens/costeladeadao.webp" alt="Costela de Adão — vista frontal" class="ativa" />
+        <img src="/imagens/monstera-deliciosa.png" alt="Costela de Adão — vista lateral" />
+        <img src="/imagens/costeladeadao.webp" alt="Costela de Adão — folhas em detalhe" />
+      </nav>
+      <figure class="imagem-principal">
+        <span class="badge-desconto">−16%</span>
+        <img src="/imagens/costeladeadao.webp" id="imgPrincipal" alt="Costela de Adão" />
+      </figure>
+    </section>
+
+    <!-- ── INFO ── -->
+    <section class="info">
+
+      <p class="info-categoria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+        Planta de Interior
+      </p>
+
+      <h1>Costela de Adão (Monstera)</h1>
+
+      <div class="avaliacao" aria-label="Avaliação: 5 de 5 estrelas, 41 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <span class="qtd-avaliacoes">41 avaliações</span>
+        <span class="avaliacao-sep">·</span>
+        <span class="disponivel">Em estoque</span>
+      </div>
+
+      <!-- Preço -->
+      <div class="preco-bloco">
+        <span class="preco-antigo">R$ 300,00</span>
+        <div class="preco-principal">
+          <strong class="preco-novo" id="preco-display">R$ 250,99</strong>
+          <span class="economia">Economize R$ 49,01</span>
+        </div>
+        <span class="preco-parcelado">em até 5× sem juros no cartão</span>
+      </div>
+
+      <hr class="separador">
+
+      <!-- Quantidade -->
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir quantidade">−</button>
+        <input class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)" aria-label="Aumentar quantidade">+</button>
+      </fieldset>
+
+      <!-- Botão principal -->
+      <button class="btn-add">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        Adicionar ao Carrinho
+      </button>
+
+      <!-- Selos de confiança -->
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Compra Segura</span>
+        </div>
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <span>Entrega Rápida</span>
+        </div>
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          <span>Troca Fácil</span>
+        </div>
+      </div>
+
+      <!-- Características -->
+      <ul class="info-tags" aria-label="Características da planta">
+        <li class="info-tag"><i class="fa-solid fa-sun" aria-hidden="true"></i> Luz indireta</li>
+        <li class="info-tag"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Rega semanal</li>
+        <li class="info-tag"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Planta tropical</li>
+      </ul>
+
+      <!-- Simulador de frete -->
+      <section class="frete" aria-labelledby="lbl-frete-cos">
+        <h3 id="lbl-frete-cos">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep" class="sr-only">CEP</label>
+          <input type="text" id="cep" placeholder="00000-000" maxlength="9" inputmode="numeric" />
+          <button type="button" class="btn-calcular">Calcular</button>
+        </form>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Descrição -->
+  <section class="descricao" aria-labelledby="lbl-desc-cos">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-cos">Sobre a Planta</h2>
+      <p>A Monstera deliciosa, popularmente chamada de Costela de Adão, é uma das plantas tropicais mais icônicas do design de interiores. Suas folhas grandes com recortes naturais criam um visual dramático e sofisticado. Adapta-se bem a ambientes internos com luz indireta e boa umidade. Cresce rapidamente e pode atingir alturas impressionantes com tutoreamento adequado.</p>
+    </article>
+  </section>
+
+  <!-- Avaliações -->
+  <%- include("../partials/comentarios") %>
+
+  <%- include("../partials/footer") %>
+
+  <script>
+    /* Galeria de miniaturas */
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src;
+        principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+
+    /* Máscara de CEP */
+    document.getElementById('cep').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    });
+
+    /* Estrelas de avaliação */
+    const starBtns = document.querySelectorAll('.review-stars button');
+    starBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        starBtns.forEach((b, j) => b.classList.toggle('ativo', j <= i));
+      });
+    });
+    document.querySelector('.review-stars').addEventListener('mouseover', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const idx = [...starBtns].indexOf(btn);
+      starBtns.forEach((b, j) => b.style.color = j <= idx ? 'var(--dourado)' : '');
+    });
+    document.querySelector('.review-stars').addEventListener('mouseleave', () => {
+      starBtns.forEach(b => { b.style.color = b.classList.contains('ativo') ? 'var(--dourado)' : ''; });
+    });
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>

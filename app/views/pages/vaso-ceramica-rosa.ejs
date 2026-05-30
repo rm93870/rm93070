@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaso de Cerâmica Rosa — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+  <main class="container-detalhes">
+    <section class="galeria">
+            <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <!-- PADRONIZADO: galeria padronizada para exatamente 3 imagens -->
+        <img src="/imagens/VasoCeramicaRosa.jpg" alt="Vaso de Cerâmica Rosa — frente" class="ativa" />
+        <img src="/imagens/VasoCeramicaRosa.jpg" alt="Vaso de Cerâmica Rosa — detalhe" />
+        <img src="/imagens/VasoCeramicaRosa.jpg" alt="Vaso de Cerâmica Rosa — lateral" />
+      </nav>
+      <figure class="imagem-principal">
+        <img src="/imagens/VasoCeramicaRosa.jpg" id="imgPrincipal" alt="Vaso de Cerâmica Rosa" />
+      </figure>
+    </section>
+    <section class="info">
+      <h1>Vaso de Cerâmica Rosa</h1>
+      <p class="preco">
+        <s class="preco-antigo">R$ 85,00</s>
+        <strong class="preco-novo">R$ 65,00</strong>
+        <small class="preco-parcelado">em até 2x sem juros</small>
+      </p>
+      <p class="avaliacao" aria-label="Avaliação: 5 de 5 estrelas, 15 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <span class="qtd-avaliacoes">(15 avaliações)</span>
+      </p>
+      <hr class="separador">
+      <fieldset class="cores">
+        <legend>Cor:</legend>
+        <button class="cor selecionada" style="background:#e8a0a0;" title="Rosa" aria-label="Rosa"></button>
+        <button class="cor"             style="background:#f7f4ef;" title="Bege" aria-label="Bege"></button>
+      </fieldset>
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir">−</button>
+        <input class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)" aria-label="Aumentar">+</button>
+      </fieldset>
+      <button class="btn-add"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>&nbsp; Adicionar ao carrinho</button>
+      <ul class="info-tags" aria-label="Características">
+        <li class="info-tag"><i class="fa-solid fa-star"    aria-hidden="true"></i> Artesanal</li>
+        <li class="info-tag"><i class="fa-solid fa-sun"     aria-hidden="true"></i> Uso interno</li>
+        <li class="info-tag"><i class="fa-solid fa-shield"  aria-hidden="true"></i> Cerâmica esmaltada</li>
+      </ul>
+      <section class="frete" aria-labelledby="lbl-frete-vcr">
+        <h3 id="lbl-frete-vcr">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep" class="sr-only">CEP</label>
+          <input type="text" id="cep" placeholder="Digite seu CEP" maxlength="9" />
+          <button type="button" class="btn-calcular">Calcular</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <section class="descricao" aria-labelledby="lbl-desc-vcr">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-vcr">Descrição</h2>
+      <p>Vaso de cerâmica artesanal em tom rosado suave, com acabamento esmaltado de alta qualidade. Ideal para plantas de pequeno e médio porte, combina perfeitamente com decorações modernas, boho e escandinavas. Possui furo de drenagem e prato incluso. Produzido por artesãos brasileiros com argila de alto grau cerâmico.</p>
+    </article>
+  </section>
+  <%- include("../partials/comentarios") %>
+  <%- include("../partials/footer") %>
+  <script>
+    /* PADRONIZADO: script de galeria adicionado (antes só havia 1 imagem) */
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src; principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+    document.getElementById('cep').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    });
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>

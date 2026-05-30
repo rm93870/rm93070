@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaso Esmaltado — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <main class="container-detalhes">
+    <section class="galeria">
+            <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <!-- PADRONIZADO: galeria padronizada para exatamente 3 imagens -->
+        <img src="/imagens/g2.png" alt="Vaso Esmaltado — frente" class="ativa" />
+        <img src="/imagens/VasoCeramicaDecorado.png" alt="Vaso Esmaltado — detalhe" />
+        <img src="/imagens/g2.png" alt="Vaso Esmaltado — lateral" />
+      </nav>
+      <figure class="imagem-principal">
+        <img src="/imagens/g2.png" id="imgPrincipal" alt="Vaso Esmaltado" />
+      </figure>
+    </section>
+
+    <section class="info">
+      <h1>Vaso Esmaltado</h1>
+      <p class="preco">
+        <s class="preco-antigo">R$ 90,00</s>
+        <strong class="preco-novo">R$ 72,00</strong>
+        <small class="preco-parcelado">em até 2x sem juros</small>
+      </p>
+      <p class="avaliacao" aria-label="Avaliação: ★★★★★ estrelas, 12 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <span class="qtd-avaliacoes">(12 avaliações)</span>
+      </p>
+      <hr class="separador" />
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir">−</button>
+        <input  class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)"  aria-label="Aumentar">+</button>
+      </fieldset>
+      <button class="btn-add">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>&nbsp; Adicionar ao carrinho
+      </button>
+      <ul class="info-tags" aria-label="Características">
+        <li class="info-tag"><i class="fa-solid fa-star"   aria-hidden="true"></i> Esmalte vitrificado</li>
+        <li class="info-tag"><i class="fa-solid fa-shield" aria-hidden="true"></i> Alta durabilidade</li>
+        <li class="info-tag"><i class="fa-solid fa-sun"    aria-hidden="true"></i> Uso interno</li>
+      </ul>
+      <section class="frete" aria-labelledby="lbl-frete-vaso_esmaltado">
+        <h3 id="lbl-frete-vaso_esmaltado">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep-vaso_esmaltado" class="sr-only">CEP</label>
+          <input type="text" id="cep-vaso_esmaltado" placeholder="Digite seu CEP" maxlength="9" />
+          <button type="button" class="btn-calcular" onclick="formataCep(this.previousElementSibling)">Calcular</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <section class="descricao" aria-labelledby="lbl-desc-vaso_esmaltado">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-vaso_esmaltado">Descrição</h2>
+      <p>Vaso de cerâmica com revestimento de esmalte vitrificado que garante um acabamento brilhante e sofisticado. A superfície lisa facilita a limpeza e resiste a manchas. Disponível em tonalidades neutras que harmonizam com qualquer decoração. Ótimo para cactos, suculentas e plantas tropicais de pequeno porte. Inclui prato de mesmo material.</p>
+    </article>
+  </section>
+
+  <%- include("../partials/comentarios") %>
+
+  <%- include("../partials/footer") %>
+
+  <script>
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src;
+        principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+    function formataCep(input) {
+      input.value = input.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    }
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>

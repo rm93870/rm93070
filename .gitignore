@@ -1,0 +1,21 @@
+# Variáveis de ambiente — NUNCA commite com senhas reais
+.env
+
+# Dependências
+node_modules/
+
+# Uploads de usuários (não deve ir ao Git)
+app/public/uploads/perfil/*
+!app/public/uploads/perfil/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

@@ -1,0 +1,54 @@
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/style.css">
+<!-- CORRIGIDO: Kit FA6 substituído por CDN FA5.8.2 — Kit era bloqueado pelo CSP (ka-f.fontawesome.com ausente em styleSrc), ícones não renderizavam -->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css"
+  integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+</head>
+<body>
+<script>window.__logado = !!(<%= !!usuario %>);</script>
+<script src="/js/auth-modal.js"></script>
+<script src="/js/busca.js" defer></script>
+
+<header class="site-header" role="banner">
+  <nav class="navbar" aria-label="Navegação principal">
+    <figure class="logo">
+      <a href="/"><img src="imagens/logoflor.png" alt="Floria — página inicial"></a>
+    </figure>
+
+    <ul class="menu">
+      <li><a href="/maisvendidos">Mais Vendidos</a></li>
+      <li><a href="/Plantas">Plantas</a></li>
+      <li><a href="/Vasos">Vasos</a></li>
+      <li><a href="/sobre-nos">Sobre Nós</a></li>
+    </ul>
+
+    <div class="busca-wrapper" id="busca-wrapper">
+      <form class="serch-icon" action="/busca" method="get"
+            role="search" autocomplete="off" id="busca-form">
+        <input
+          type="search"
+          name="q"
+          id="busca-input"
+          placeholder="Buscar plantas e vasos..."
+          aria-label="Buscar produtos"
+          aria-autocomplete="list"
+          aria-controls="busca-dropdown"
+          autocomplete="off"
+          maxlength="100"
+        >
+        <button type="submit" class="icon" aria-label="Buscar">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
+      <div class="busca-dropdown" id="busca-dropdown"
+           role="listbox" aria-label="Sugestões"></div>
+    </div>
+
+    <menu class="icones">
+      <!-- CORRIGIDO: href /login2 → /login (rota /login2 não existia no router); classe FA6 → FA5 -->
+      <li><a href="/login" aria-label="Minha conta"><i class="far fa-user" aria-hidden="true"></i></a></li>
+      <!-- CORRIGIDO: classe FA6 fa-cart-shopping → FA5 fa-shopping-cart -->
+      <li><a href="/carrinho" aria-label="Carrinho de compras"><i class="fas fa-shopping-cart" aria-hidden="true"></i></a></li>
+    </menu>
+  </nav>
+</header>

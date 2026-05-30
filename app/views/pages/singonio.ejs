@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singônio — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+
+  <main class="container-detalhes">
+    <section class="galeria">
+            <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <!-- PADRONIZADO: galeria padronizada para exatamente 3 imagens -->
+        <img src="/imagens/singonio.png" alt="Singônio — vista frontal" class="ativa" />
+        <img src="/imagens/Sing%C3%B4nio.png" alt="Singônio — detalhe" />
+        <img src="/imagens/singonio.png" alt="Singônio — close" />
+      </nav>
+      <figure class="imagem-principal">
+        <img src="/imagens/singonio.png" id="imgPrincipal" alt="Singônio (Syngonium)" />
+      </figure>
+    </section>
+
+    <section class="info">
+      <h1>Singônio (Syngonium)</h1>
+      <p class="preco">
+        <s class="preco-antigo">R$ 60,00</s>
+        <strong class="preco-novo">R$ 45,00</strong>
+        <small class="preco-parcelado">à vista</small>
+      </p>
+      <p class="avaliacao" aria-label="Avaliação: 5 de 5 estrelas, 33 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <span class="qtd-avaliacoes">(33 avaliações)</span>
+      </p>
+      <hr class="separador" />
+      <fieldset class="cores">
+        <legend>Variedade:</legend>
+        <button class="cor selecionada" style="background:#7db87d;" title="Verde" aria-label="Verde"></button>
+        <button class="cor"             style="background:#d4b8b8;" title="Rosa" aria-label="Rosa"></button>
+      </fieldset>
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir">−</button>
+        <input  class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)"  aria-label="Aumentar">+</button>
+      </fieldset>
+      <button class="btn-add">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>&nbsp; Adicionar ao carrinho
+      </button>
+      <ul class="info-tags" aria-label="Características">
+        <li class="info-tag"><i class="fa-solid fa-sun"     aria-hidden="true"></i> Meia sombra</li>
+        <li class="info-tag"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Rega 2× por semana</li>
+        <li class="info-tag"><i class="fa-solid fa-wind"    aria-hidden="true"></i> Purifica o ar</li>
+      </ul>
+      <section class="frete" aria-labelledby="lbl-frete-singonio">
+        <h3 id="lbl-frete-singonio">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep-singonio" class="sr-only">CEP</label>
+          <input type="text" id="cep-singonio" placeholder="Digite seu CEP" maxlength="9" />
+          <button type="button" class="btn-calcular" onclick="formataCep(this.previousElementSibling)">Calcular</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <section class="descricao" aria-labelledby="lbl-desc-singonio">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-singonio">Descrição</h2>
+      <p>O Singônio (Syngonium podophyllum) é uma trepadeira tropical de folhas em forma de seta que mudam de formato conforme a planta amadurece. Disponível em variedades verde-esmeralda e rosas-pastel, é uma das plantas de interior mais populares por seu crescimento rápido e fácil adaptação. Tolera baixa luminosidade e ambientes internos com ar-condicionado. Além de decorativa, possui comprovada capacidade de purificação do ar, removendo compostos orgânicos voláteis do ambiente.</p>
+    </article>
+  </section>
+
+  <%- include("../partials/comentarios") %>
+
+  <%- include("../partials/footer") %>
+
+  <script>
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src;
+        principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+    function formataCep(input) {
+      input.value = input.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    }
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>

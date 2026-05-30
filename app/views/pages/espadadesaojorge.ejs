@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espada-de-São-Jorge — Floria</title>
+  <link rel="stylesheet" href="css/detalhes.css" />
+</head>
+<body>
+  <%- include("../partials/header") %>
+  <%- include("../partials/nav") %>
+  <main class="container-detalhes">
+    <section class="galeria">
+            <nav class="miniaturas" aria-label="Miniaturas do produto">
+        <!-- PADRONIZADO: galeria padronizada para exatamente 3 imagens -->
+        <img src="/imagens/sansevieria.png" alt="Espada-de-São-Jorge — vista frontal" class="ativa" />
+        <img src="/imagens/espadadesaojorge.webp" alt="Espada-de-São-Jorge — ângulo 2" />
+        <img src="/imagens/sansevieria.png" alt="Espada-de-São-Jorge — detalhe" />
+      </nav>
+      <figure class="imagem-principal">
+        <img src="/imagens/sansevieria.png" id="imgPrincipal" alt="Espada-de-São-Jorge" />
+      </figure>
+    </section>
+    <section class="info">
+      <h1>Espada-de-São-Jorge</h1>
+      <p class="preco">
+        <s class="preco-antigo">R$ 50,00</s>
+        <strong class="preco-novo">R$ 35,00</strong>
+        <small class="preco-parcelado">à vista</small>
+      </p>
+      <p class="avaliacao" aria-label="Avaliação: 5 de 5 estrelas, 56 avaliações">
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <span class="qtd-avaliacoes">(56 avaliações)</span>
+      </p>
+      <hr class="separador">
+      <fieldset class="quantidade-wrap">
+        <legend class="sr-only">Quantidade</legend>
+        <button class="qty-btn" onclick="alterarQtd(-1)" aria-label="Diminuir">−</button>
+        <input class="qty-input" type="number" id="qtd" value="1" min="1" readonly aria-label="Quantidade" />
+        <button class="qty-btn" onclick="alterarQtd(1)" aria-label="Aumentar">+</button>
+      </fieldset>
+      <button class="btn-add"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>&nbsp; Adicionar ao carrinho</button>
+      <ul class="info-tags" aria-label="Características">
+        <li class="info-tag"><i class="fa-solid fa-sun"     aria-hidden="true"></i> Tolerante à sombra</li>
+        <li class="info-tag"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Rega mínima</li>
+        <li class="info-tag"><i class="fa-solid fa-wind"    aria-hidden="true"></i> Purifica o ar</li>
+      </ul>
+      <section class="frete" aria-labelledby="lbl-frete-espad">
+        <h3 id="lbl-frete-espad">Simule seu frete</h3>
+        <form class="frete-row" onsubmit="return false;">
+          <label for="cep" class="sr-only">CEP</label>
+          <input type="text" id="cep" placeholder="Digite seu CEP" maxlength="9" />
+          <button type="button" class="btn-calcular">Calcular</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <section class="descricao" aria-labelledby="lbl-desc-espad">
+    <article class="descricao-inner">
+      <h2 id="lbl-desc-espad">Descrição</h2>
+      <p>A Sansevieria trifasciata, conhecida como Espada-de-São-Jorge, é uma das plantas mais resistentes e versáteis para interiores. Tolera baixa luminosidade, ambientes secos e irrigação irregular. É reconhecida por sua capacidade de purificar o ar, removendo toxinas como formol e benzeno. Suas folhas eretas e marmorizadas adicionam um toque elegante a qualquer ambiente.</p>
+    </article>
+  </section>
+  <%- include("../partials/comentarios") %>
+  <%- include("../partials/footer") %>
+  <script>
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const principal  = document.getElementById('imgPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        principal.src = img.src; principal.alt = img.alt;
+        miniaturas.forEach(m => m.classList.remove('ativa'));
+        img.classList.add('ativa');
+      });
+    });
+    document.getElementById('cep').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g,'').replace(/^(\d{5})(\d)/,'$1-$2').slice(0,9);
+    });
+  </script>
+  <script src="/js/itens.js"></script>
+</body>
+</html>
