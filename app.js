@@ -37,7 +37,7 @@ if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
  * Helmet — cabeçalhos HTTP de segurança
  * ──────────────────────────────────────────────────────────── */
 app.use(helmet({
-  contentSecurityPolicy: {
+  contentSecurityPolicy: false,
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc:  ["'self'", "'unsafe-inline'", "https://kit.fontawesome.com"],
