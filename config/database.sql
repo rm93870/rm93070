@@ -208,11 +208,11 @@ CREATE TABLE IF NOT EXISTS comentarios (
 -- ──────────────────────────────────────────
 -- ÍNDICES de desempenho
 -- ──────────────────────────────────────────
-CREATE INDEX IF NOT EXISTS idx_usuarios_email      ON usuarios(email);
-CREATE INDEX IF NOT EXISTS idx_produtos_categoria  ON produtos(categoria_id);
-CREATE INDEX IF NOT EXISTS idx_produtos_destaque   ON produtos(destaque);
-CREATE INDEX IF NOT EXISTS idx_produtos_ativo      ON produtos(ativo);
-CREATE INDEX IF NOT EXISTS idx_pedidos_usuario     ON pedidos(usuario_id);
-CREATE INDEX IF NOT EXISTS idx_pedidos_status      ON pedidos(status);
-CREATE INDEX IF NOT EXISTS idx_enderecos_usuario   ON enderecos(usuario_id);
-CREATE INDEX IF NOT EXISTS idx_itens_pedido        ON itens_pedido(pedido_id);
+CREATE INDEX idx_usuarios_email      ON usuarios(email);
+CREATE INDEX idx_produtos_categoria  ON produtos(categoria_id);
+CREATE INDEX idx_produtos_destaque   ON produtos(destaque);
+CREATE INDEX idx_produtos_ativo      ON produtos(ativo);
+CREATE INDEX idx_pedidos_usuario     ON pedidos(usuario_id);
+CREATE INDEX idx_pedidos_status      ON pedidos(status);
+CREATE INDEX idx_enderecos_usuario   ON enderecos(usuario_id);
+CREATE INDEX idx_itens_pedido        ON itens_pedido(pedido_id);
